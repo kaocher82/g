@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semaglutide Comprehensive Resource Hub (Pill & Injection)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for professional look and expanders */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* Slate 100 for a softer background */
+        }
+        .header-section {
+            /* Bold, modern separator */
+            border-left: 6px solid #b91c1c; /* Deep Red */
+            padding-left: 1rem;
+        }
+        .content-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 16px; /* Slightly more rounded */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .content-card:hover {
+            transform: translateY(-2px);
+        }
+        details {
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #ffffff;
+            transition: all 0.2s ease-in-out;
+        }
+        details[open] {
+            background-color: #fffafa; /* Very light rose background when open */
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+            border-color: #fecaca; /* Red 200 border */
+        }
+        summary {
+            font-weight: 600;
+            padding: 1.25rem 1.5rem; /* Increased padding */
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #1e293b; /* Darker text */
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        .summary-icon {
+            transition: transform 0.2s;
+        }
+        details[open] .summary-icon {
+            transform: rotate(90deg);
+        }
+        .details-content {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            border-top: 1px solid #fecaca;
+        }
+        .resource-link {
+            @apply flex items-center justify-between p-4 my-2 bg-gray-50 rounded-xl hover:bg-red-50 transition duration-150 border border-gray-100;
+        }
+        .resource-link span {
+            @apply text-red-700 font-bold;
+        }
+        /* Style for hidden items during search */
+        .hidden-by-search {
+            display: none !important;
+        }
+        /* Special style for the critical safety warning box */
+        .warning-box {
+            @apply bg-red-100 border-l-4 border-red-600 text-red-800 p-5 mb-5 rounded-lg font-medium;
+        }
+
+        /* Responsive grid for key differences */
+        .difference-grid {
+            @apply grid grid-cols-1 md:grid-cols-2 gap-6 mt-6;
+        }
+        .difference-card {
+            @apply bg-white p-5 rounded-xl shadow-md border-t-4 border-red-500;
+        }
+        /* Style for user feedback cards */
+        .feedback-card {
+            @apply bg-white p-6 rounded-xl shadow-lg h-full flex flex-col justify-between;
+        }
+        .feedback-quote {
+            @apply italic text-gray-700 mb-4 text-base;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Sticky Navigation) -->
+    <header class="bg-red-700 shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-4"> 
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wider mb-3 md:mb-0">
+                    Semaglutide (Ozempic/Rybelsus) Information Hub
+                </h1>
+                
+                <!-- Search Input -->
+                <div class="w-full md:w-1/3">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="searchContent()"
+                        placeholder="Search FAQs, pills, injection, side effects, reviews..."
+                        class="w-full p-2.5 border border-red-400 rounded-xl text-gray-800 focus:ring-red-300 focus:border-red-300 transition duration-150 shadow-inner"
+                    >
+                </div>
+            </div>
+            
+            <!-- Navigation Bar -->
+            <nav class="flex flex-wrap justify-center sm:justify-start space-x-4 sm:space-x-6 pt-2">
+                <a href="#introduction" class="text-sm font-medium text-red-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition duration-150 ease-in-out">
+                    Overview
+                </a>
+                <a href="#mechanism" class="text-sm font-medium text-red-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition duration-150 ease-in-out">
+                    Mechanism
+                </a>
+                <a href="#key-trends" class="text-sm font-medium text-red-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition duration-150 ease-in-out">
+                    Trends
+                </a>
+                <a href="#user-feedback" class="text-sm font-medium text-red-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition duration-150 ease-in-out">
+                    User Feedback
+                </a>
+                <a href="#pill-faqs" class="text-sm font-medium text-red-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition duration-150 ease-in-out">
+                    User FAQs
+                </a>
+                <a href="#resource-hub" class="text-sm font-medium text-red-200 hover:text-white border-b-2 border-transparent hover:border-white pb-1 transition duration-150 ease-in-out">
+                    Community
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+
+        <!-- Introduction Section -->
+        <section id="introduction" class="mb-12 content-card bg-red-50 p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 header-section border-none">
+                Understanding Semaglutide: The Core Difference
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-2">
+                    <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                        **Semaglutide** is a powerful GLP-1 receptor agonist primarily prescribed to improve blood sugar control in adults with **Type 2 Diabetes Mellitus (T2DM)**. It is also well-known for its associated benefit of significant weight reduction, leading to high global demand.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        This hub clarifies the distinction between the two primary forms of the drug, which share the same active ingredient but are used and dosed very differently.
+                    </p>
+
+                    <!-- Comparison Grid -->
+                    <div class="difference-grid">
+                        <div class="difference-card">
+                            <h4 class="font-bold text-xl text-red-700 mb-2">Weekly Injection (e.g., Ozempic)</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 ml-2">
+                                <li>**Dosing:** Once per week, subcutaneous injection.</li>
+                                <li>**Concentration:** Allows for higher final maintenance doses (up to $2.0\text{ mg}$).</li>
+                                <li>**Indication:** T2DM, reducing major cardiovascular events (MACE).</li>
+                                <li>**Key Benefit:** Consistent absorption, higher overall efficacy for blood sugar and weight goals.</li>
+                            </ul>
+                        </div>
+                        <div class="difference-card">
+                            <h4 class="font-bold text-xl text-red-700 mb-2">Daily Pill (e.g., Rybelsus)</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 ml-2">
+                                <li>**Dosing:** Once daily, oral pill (must be taken on empty stomach).</li>
+                                <li>**Concentration:** Maximum dose is lower (typically $14\text{ mg}$ of the oral formulation).</li>
+                                <li>**Indication:** T2DM only (no MACE reduction indication).</li>
+                                <li>**Key Benefit:** Needle-free administration; preferred by users who are injection-averse.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Placeholder Image -->
+                <div class="lg:col-span-1 flex justify-center items-center">
+                    <img src="https://placehold.co/300x200/B91C1C/FFFFFF?text=SEMAGLUTIDE+HUB+VISUAL" alt="Placeholder image illustrating the concept of a dual-form medication hub." class="rounded-xl shadow-lg w-full max-w-sm">
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Mechanism of Action (Deep Dive) -->
+        <section id="mechanism" class="mb-12 content-card">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 header-section">
+                Deep Dive: Mechanism of Action and Clinical Efficacy
+            </h3>
+            <div class="text-gray-700 space-y-4">
+                <p>
+                    Semaglutide mimics a naturally occurring hormone called **Glucagon-like Peptide-1 (GLP-1)**. This hormone has multiple, beneficial effects across several organ systems, making it highly effective for metabolic control.
+                </p>
+                <h4 class="font-semibold text-lg text-red-600">The Triple-Action Mechanism:</h4>
+                <ol class="list-decimal list-inside space-y-2 ml-4 text-sm">
+                    <li>**Insulin Secretion:** It stimulates the pancreas to release more **insulin** only when blood glucose levels are high (glucose-dependent manner), which reduces the risk of low blood sugar (hypoglycemia).</li>
+                    <li>**Glucagon Suppression:** It slows the release of **glucagon**, a hormone that increases blood sugar, especially between meals or at night.</li>
+                    <li>**Appetite and Gastric Emptying:** It acts on the brain to reduce **appetite and caloric intake**. Furthermore, it slows **gastric emptying**, making patients feel full longer. This is the primary mechanism behind its weight loss benefits and common gastrointestinal side effects.</li>
+                </ol>
+                <div class="text-sm text-gray-600 italic border-l-2 border-red-300 pl-3">
+                    Clinical studies show that semaglutide significantly lowers $\text{HbA}_{1c}$ (a measure of average blood sugar) and has demonstrated superiority over other common T2DM medications in achieving blood sugar targets.
+                </div>
+            </div>
+        </section>
+        
+        <!-- Key Trends in 2025 -->
+        <section id="key-trends" class="mb-12">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 header-section">
+                Key Market & Medical Trends (2025)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="content-card bg-white border-t-4 border-red-500">
+                    <h4 class="font-semibold text-lg text-red-600 mb-2">Public Awareness & Adoption</h4>
+                    <p class="text-gray-600 text-sm">More than $1$ in $8$ Americans have tried GLP-1 agonists. High public awareness, largely driven by social media, continues to fuel massive demand, keeping the medication in the public spotlight.</p>
+                </div>
+                <div class="content-card bg-white border-t-4 border-red-500">
+                    <h4 class="font-semibold text-lg text-red-600 mb-2">Expanded Indications</h4>
+                    <p class="text-gray-600 text-sm">Beyond glucose control, clinical trials have proven significant benefits in cardiovascular and renal health, leading to expanded FDA approvals that cover kidney and heart protection for T2DM patients.</p>
+                </div>
+                <div class="content-card bg-white border-t-4 border-red-500">
+                    <h4 class="font-semibold text-lg text-red-600 mb-2">Market Volatility</h4>
+                    <p class="text-gray-600 text-sm">Persistent shortages, high media profile, and evolving insurance coverage policies make the market for these drugs highly volatile and complex for patients to navigate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: User Feedback Section -->
+        <section id="user-feedback" class="mb-12">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 header-section">
+                Aggregated Community Feedback: The User Perspective
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Efficacy & Quality of Life -->
+                <div class="feedback-card border-t-4 border-green-500">
+                    <h4 class="font-bold text-xl text-green-700 mb-3">Life-Changing Results (Weight Loss & Energy)</h4>
+                    <p class="feedback-quote">
+                        "After years of struggling, the weight finally started moving. My $\text{A1c}$ is the best it's ever been, and I have so much more energy. It truly feels like a metabolic reset."
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        *Source: Aggregated sentiment from Reddit/r/Semaglutide threads.*
+                    </p>
+                </div>
+
+                <!-- Card 2: Side Effects Struggle -->
+                <div class="feedback-card border-t-4 border-yellow-500">
+                    <h4 class="font-bold text-xl text-yellow-700 mb-3">The Nausea Struggle (Dose Escalation)</h4>
+                    <p class="feedback-quote">
+                        "The first month on $0.25\text{ mg}$ was rough. Extreme nausea, especially the day after the shot. I learned I had to eat smaller, blander meals to survive the titration phase."
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        *Source: Common theme in Quora Q\&A and Facebook support groups.*
+                    </p>
+                </div>
+
+                <!-- Card 3: Access and Financial Frustration -->
+                <div class="feedback-card border-t-4 border-red-500">
+                    <h4 class="font-bold text-xl text-red-700 mb-3">Insurance & Financial Headaches</h4>
+                    <p class="feedback-quote">
+                        "The biggest stress isn't the needle, it's the cost. My insurance pulled coverage because my $\text{BMI}$ wasn't high enough for the weight loss version, leaving me with a $\$1,100$ bill."
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        *Source: Common issue found in Google user reviews and forums.*
+                    </p>
+                </div>
+
+            </div>
+        </section>
+        <!-- END: User Feedback Section -->
+
+
+        <!-- Section 1: Top User Questions (Collapsible FAQ) -->
+        <section id="pill-faqs" class="mb-12">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 header-section">
+                User FAQs: Weight Loss, Health Benefits, and Administration
+            </h3>
+            
+            <!-- NEW FAQ 1: CRITICAL SAFETY AND DOSING (Incorporated from Ozempic.com) -->
+            <details>
+                <summary>
+                    Critical Safety Warnings & Standard Weekly Injection Dosing
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content">
+                    <div class="warning-box" role="alert">
+                        <p class="font-bold mb-1">BOXED WARNING: Potential Thyroid C-Cell Tumors</p>
+                        <p class="text-sm">Semaglutide (Ozempic/Rybelsus) has caused thyroid C-cell tumors in rodents. It is unknown if it causes such tumors, including medullary thyroid carcinoma (MTC), in humans.</p>
+                        <p class="text-sm mt-2"><strong>Do not use if you or your family have a history of MTC or Multiple Endocrine Neoplasia syndrome type 2 (MEN 2).</strong></p>
+                    </div>
+
+                    <h4 class="font-semibold text-gray-800 mb-2">Standard Ozempic (Injection) Titration Schedule:</h4>
+                    <p class="text-sm text-gray-600 mb-2">The dose is increased slowly (titrated) to minimize gastrointestinal side effects. Dosing is once weekly, injected subcutaneously.</p>
+                    <table class="w-full text-sm text-left text-gray-700 rounded-lg overflow-hidden my-4 shadow-sm">
+                        <thead class="text-xs text-white uppercase bg-red-600">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Duration</th>
+                                <th scope="col" class="px-6 py-3">Dose Level</th>
+                                <th scope="col" class="px-6 py-3">Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">Weeks 1-4</td>
+                                <td class="px-6 py-4">0.25 mg</td>
+                                <td class="px-6 py-4">Initial Dose (Titration)</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">Weeks 5-8</td>
+                                <td class="px-6 py-4">0.5 mg</td>
+                                <td class="px-6 py-4">Therapeutic Dose</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">Weeks 9 and onward</td>
+                                <td class="px-6 py-4">1.0 mg</td>
+                                <td class="px-6 py-4">Maintenance Dose</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">Optional Increase</td>
+                                <td class="px-6 py-4">2.0 mg</td>
+                                <td class="px-6 py-4">Maximum Maintenance Dose</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+
+            <!-- FAQ 2: Weight Loss Results (Previously FAQ 1) -->
+            <details>
+                <summary>
+                    Weight Loss Effectiveness & Comparisons (Wegovy, Zepbound)
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content">
+                    <p class="mb-2"><strong>Injection (Ozempic):</strong> This form delivers a higher concentration of semaglutide than the pill and is highly effective for weight loss. The higher-dose version, Wegovy (also semaglutide), is specifically approved for chronic weight management.</p>
+                    <p class="mb-2"><strong>Pill (Rybelsus):</strong> While effective for glucose control, the oral form is less potent for weight loss compared to maximum injectable doses. Results typically take $3-6$ months to become noticeable.</p>
+                    <p class="mb-2"><strong>Comparisons:</strong> Zepbound (Tirzepatide) is a dual GIP/GLP-1 agonist and often shows greater weight reduction results than semaglutide products (Ozempic/Wegovy/Rybelsus).</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
+                        <li>**Timeline:** Initial appetite changes start within weeks; significant loss takes months.</li>
+                        <li>**Alternatives:** Consider the cost and convenience trade-offs between daily pill and weekly injection.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- FAQ 3: Common Side Effects and Management (UPDATED) -->
+            <details>
+                <summary>
+                    Common Side Effects & Management (Nausea, Diarrhea, Constipation, Rapid Heart Rate)
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content">
+                    <p class="mb-2"><strong>General Side Effects:</strong> Both injectable Ozempic and the oral pill carry similar gastrointestinal (GI) side effects, including nausea, vomiting, diarrhea, and constipation. These are usually most pronounced during dose escalation (titration).</p>
+                    <p class="mb-2">**Systemic Side Effects:** Some users experience non-GI symptoms. These can include **rapid heart rate (tachycardia)** and **dizziness**, which often resolve over time. Notify your doctor if these are persistent or severe.</p>
+                    <p class="mb-2"><strong>Pill Administration:</strong> The oral pill requires strict adherence to its dosing instructions: take it $30$ minutes before the first food or drink of the day with no more than $4$ ounces of water. Failure to do so can severely impact absorption and increase GI upset.</p>
+                    <p class="mb-2"><strong>Management:</strong> Slow titration is the key. Eating low-fat, bland foods helps manage nausea. Increase fiber and water intake for constipation.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
+                        <li>**Serious Risks:** Always monitor for signs of pancreatitis (severe abdominal pain), gallbladder problems, or vision changes (diabetic retinopathy).</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- FAQ 4: Diabetes and Heart Health (Previously FAQ 3) -->
+            <details>
+                <summary>
+                    Diabetes, Kidney Protection, and Cardiovascular Benefits
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content">
+                    <p class="mb-2"><strong>Primary Indication:</strong> Both Ozempic (injection) and Rybelsus (pill) are FDA-approved primarily for improving blood sugar control in adults with Type 2 Diabetes Mellitus (T2DM).</p>
+                    <p class="mb-2"><strong>Heart Health:</strong> Semaglutide is proven to reduce the risk of major adverse cardiovascular events (like heart attack or stroke) in adults with T2DM and established heart disease.</p>
+                    <p class="mb-2"><strong>Kidney Protection:</strong> Recent expanded approvals highlight the benefit of GLP-1 agonists in protecting kidney function in T2DM patients by slowing the progression of chronic kidney disease (CKD).</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
+                        <li>**Mechanism:** Semaglutide not only lowers blood glucose but also reduces chronic inflammation related to cardiovascular risk.</li>
+                    </ul>
+                </div>
+            </details>
+            
+            <!-- FAQ 5: Differences with Other GLP-1 Drugs (Previously FAQ 4) -->
+            <details>
+                <summary>
+                    Differences: Ozempic vs. Rybelsus vs. Wegovy vs. Mounjaro (Tirzepatide)
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content">
+                    <table class="w-full text-sm text-left text-gray-700 rounded-lg overflow-hidden my-4 shadow-sm">
+                        <thead class="text-xs text-white uppercase bg-red-600">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Drug Name</th>
+                                <th scope="col" class="px-6 py-3">Formulation</th>
+                                <th scope="col" class="px-6 py-3">Primary Indication</th>
+                                <th scope="col" class="px-6 py-3">Active Ingredient</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Ozempic</td>
+                                <td class="px-6 py-4">Weekly Injection</td>
+                                <td class="px-6 py-4">Type 2 Diabetes</td>
+                                <td class="px-6 py-4">Semaglutide</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Rybelsus</td>
+                                <td class="px-6 py-4">Daily Pill (Oral)</td>
+                                <td class="px-6 py-4">Type 2 Diabetes</td>
+                                <td class="px-6 py-4">Semaglutide</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Wegovy</td>
+                                <td class="px-6 py-4">Weekly Injection (Higher Dose)</td>
+                                <td class="px-6 py-4">Chronic Weight Management</td>
+                                <td class="px-6 py-4">Semaglutide</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-gray-50">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Mounjaro/Zepbound</td>
+                                <td class="px-6 py-4">Weekly Injection</td>
+                                <td class="px-6 py-4">T2D / Weight Management</td>
+                                <td class="px-6 py-4">Tirzepatide (Dual GIP/GLP-1)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
+                        <li>**Insurance:** Coverage often depends strictly on the FDA indication. Weight loss drugs are less frequently covered by standard insurance or Medicare/Medicaid.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- FAQ 6: Access, Cost, and Coverage (Previously FAQ 5) -->
+            <details>
+                <summary>
+                    Access, Cost, Insurance Coverage (Medicare/Medicaid), and Shortages
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content">
+                    <p class="mb-2"><strong>How to Get It:</strong> Obtaining any form of semaglutide requires a prescription. Due to high demand, accessing both the pill and injection can be affected by market shortages, particularly for the weight loss indications.</p>
+                    <p class="mb-2"><strong>Cost Barrier:</strong> Out-of-pocket costs remain high (often over $\$900$/month). Medicare and Medicaid coverage is heavily restricted to Type 2 Diabetes diagnosis; weight loss is rarely covered.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
+                        <li>**Strategies:** Look for manufacturer patient assistance programs, coupons, and check if your insurance covers the specific diagnosis (T2D vs. weight loss).</li>
+                        <li>**Shortages:** Shortages often affect the injectable Ozempic/Wegovy more severely than the pill form (Rybelsus).</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- FAQ 7: Long-term Use and Maintenance (Previously FAQ 6) -->
+            <details>
+                <summary>
+                    Long-term Safety, Maintenance, and Off-label Use for Weight Loss
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content">
+                    <p class="mb-2"><strong>Long-term Safety:</strong> Semaglutide is safe for long-term use in managing diabetes and chronic weight. Current medical consensus suggests it is a long-term treatment to maintain metabolic and weight benefits, similar to medication for hypertension or high cholesterol.</p>
+                    <p class="mb-2"><strong>Off-label Use:</strong> Ozempic is FDA-approved for Type 2 Diabetes. Its use solely for weight loss in non-diabetics is considered off-label. Discuss safety and legality with a prescribing physician.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
+                        <li>**Maintenance:** Weight regain is common upon discontinuation. Success requires a commitment to sustained lifestyle changes (diet and exercise) whether on medication or transitioning off.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+
+        <!-- Section 2: Comprehensive Resource Hub -->
+        <section id="resource-hub" class="mb-12">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 header-section">
+                Comprehensive Resource Hub: Official & Community Links
+            </h3>
+
+            <!-- Resource Group: Official Medical Resources -->
+            <details class="resource-group-details" open>
+                <summary>
+                    Official Medical & Regulatory Resources
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content space-y-3">
+                    <a href="[Link_to_FDA_Label]" target="_blank" class="resource-link">
+                        FDA Prescribing Information & Medication Guide
+                        <span>Full Label Guide & Dosing $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_EMA_Sheet]" target="_blank" class="resource-link">
+                        European Medicines Agency (EMA) Product Sheet
+                        <span>Official Safety Details $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Drugs.com_Guide]" target="_blank" class="resource-link">
+                        Drugs.com Detailed Medical Guide
+                        <span>Indications, Warnings, Dosing Strengths $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Medical_News_Today_Cost]" target="_blank" class="resource-link">
+                        Financial Assistance and Savings Programs
+                        <span>Manufacturer Coupons & Cost Info $\rightarrow$</span>
+                    </a>
+                </div>
+            </details>
+
+            <!-- Resource Group: News, Science & Lifestyle Guides -->
+            <details class="resource-group-details">
+                <summary>
+                    News, Science Articles, and Diet & Lifestyle Guides
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content space-y-3">
+                    <a href="[Link_to_US_News_Pill_Trials]" target="_blank" class="resource-link">
+                        Clinical Trials for Semaglutide (Pill & Injection)
+                        <span>Effectiveness & Study Results $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Forbes_Popularity]" target="_blank" class="resource-link">
+                        Widespread Popularity, Insurance, and Cost Analysis
+                        <span>Market Trends & Coverage $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Healthline_Diet]" target="_blank" class="resource-link">
+                        The GLP-1 Diet Plan: What to Eat, What to Avoid
+                        <span>Nutrition Tips for Users $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Mayo_Clinic_Mechanism]" target="_blank" class="resource-link">
+                        Mayo Clinic: GLP-1 Agonist Mechanism
+                        <span>How the Drug Works $\rightarrow$</span>
+                    </a>
+                </div>
+            </details>
+
+            <!-- Resource Group: Ethical, Social, and Trend Analysis -->
+            <details class="resource-group-details">
+                <summary>
+                    Ethical Concerns, Social Impact, and Trend Analysis
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content space-y-3">
+                    <a href="[Link_to_Columbia_Psychiatry]" target="_blank" class="resource-link">
+                        Counterfeit Medications & Controversies
+                        <span>Ethical Issues & Public Debate $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Diatribe_Trends]" target="_blank" class="resource-link">
+                        Celebrity Weight Loss, Market Shortages, and TikTok Trends
+                        <span>Social Viral Analysis $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_NY_Times_Influence]" target="_blank" class="resource-link">
+                        NY Times: Social Media Influence & Expanding Indications
+                        <span>Approving Beyond Diabetes $\rightarrow$</span>
+                    </a>
+                </div>
+            </details>
+
+            <!-- Resource Group: Community Discussion Threads (Updated) -->
+            <details class="resource-group-details">
+                <summary>
+                    Active Community Discussion Threads (Reddit, Quora, Facebook)
+                    <svg class="summary-icon w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </summary>
+                <div class="details-content space-y-3">
+                    <p class="text-sm text-gray-700 font-semibold mt-1 mb-2">Note: These are peer-support and discussion links, not medical advice.</p>
+                    <a href="[Link_to_Reddit_Support]" target="_blank" class="resource-link">
+                        Reddit: r/Semaglutide
+                        <span>Daily Support, Dosing & Side Effect Advice $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Quora_Q_A]" target="_blank" class="resource-link">
+                        Quora: Popular Questions & Answers on GLP-1s
+                        <span>Broad Q&A on use and alternatives $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_TikTok_Hashtag]" target="_blank" class="resource-link">
+                        TikTok Hashtag #OzempicWeightLoss
+                        <span>Visual Stories and Administration Tips $\rightarrow$</span>
+                    </a>
+                    <a href="[Link_to_Facebook_Groups]" target="_blank" class="resource-link">
+                        Facebook Weight Loss & Diabetes Groups
+                        <span>Ongoing Peer Advice Sessions $\rightarrow$</span>
+                    </a>
+                </div>
+            </details>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            &copy; 2025 Semaglutide Comprehensive Hub. All information provided is for informational purposes only. Consult a healthcare professional for medical advice. | <a href="#introduction" class="text-red-400 hover:text-red-200">Disclaimer</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Search Functionality -->
+    <script>
+        /**
+         * Function to filter content (FAQs and Resources) based on user input.
+         * It searches within the summary and the details content of the collapsible items.
+         */
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            // 1. Handle FAQ Section (#pill-faqs), Mechanism Section (#mechanism), Introduction, and User Feedback
+            const searchableSections = document.querySelectorAll('#pill-faqs details, #mechanism, #introduction, #user-feedback');
+            
+            searchableSections.forEach(section => {
+                let match = false;
+                
+                // For details elements (FAQs)
+                if (section.tagName.toLowerCase() === 'details') {
+                    const summaryText = section.querySelector('summary').textContent.toLowerCase();
+                    const contentText = section.querySelector('.details-content').textContent.toLowerCase();
+                    if (summaryText.includes(searchTerm) || contentText.includes(searchTerm)) {
+                        match = true;
+                    }
+                } 
+                // For regular sections (Introduction, Mechanism, User Feedback)
+                else {
+                    const contentText = section.textContent.toLowerCase();
+                    if (contentText.includes(searchTerm)) {
+                        match = true;
+                    }
+                }
+                
+                if (searchTerm === '' || match) {
+                    section.classList.remove('hidden-by-search');
+                    // Automatically open matching FAQ items
+                    if (section.tagName.toLowerCase() === 'details' && searchTerm !== '') {
+                        section.open = true;
+                    }
+                } else {
+                    section.classList.add('hidden-by-search');
+                    if (section.tagName.toLowerCase() === 'details') {
+                        section.open = false;
+                    }
+                }
+            });
+
+            // 2. Handle Resource Hub Section (#resource-hub)
+            const resourceGroups = document.querySelectorAll('#resource-hub .resource-group-details');
+            
+            resourceGroups.forEach(groupDetails => {
+                let groupMatch = false;
+                
+                // Check links within the group's content
+                const resourceLinks = groupDetails.querySelectorAll('.resource-link');
+                resourceLinks.forEach(link => {
+                    const linkText = link.textContent.toLowerCase();
+                    
+                    if (searchTerm === '' || linkText.includes(searchTerm)) {
+                        link.classList.remove('hidden-by-search');
+                        groupMatch = true; 
+                    } else {
+                        link.classList.add('hidden-by-search');
+                    }
+                });
+                
+                // Check if the group summary itself matches
+                const groupSummaryText = groupDetails.querySelector('summary').textContent.toLowerCase();
+                if (groupSummaryText.includes(searchTerm)) {
+                    groupMatch = true;
+                }
+
+                // Show/hide the entire resource group
+                if (groupMatch || searchTerm === '') {
+                    groupDetails.classList.remove('hidden-by-search');
+                    if (searchTerm !== '') {
+                        groupDetails.open = true;
+                    }
+                } else {
+                    groupDetails.classList.add('hidden-by-search');
+                    groupDetails.open = false;
+                }
+            });
+            
+            // 3. Handle visibility of main sections (e.g., hiding a whole section if all its children are filtered)
+            // This is primarily handled by the 'hidden-by-search' class on the children elements,
+            // but we can ensure the main section containers adjust their display property if needed.
+            
+            const mainSections = document.querySelectorAll('main > section:not(#resource-hub)');
+            mainSections.forEach(section => {
+                const visibleChildren = Array.from(section.querySelectorAll(':scope > *')).filter(child => !child.classList.contains('hidden-by-search'));
+                
+                // If searching and no direct child of the main section is visible, hide the main section.
+                if (searchTerm !== '' && visibleChildren.length === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
